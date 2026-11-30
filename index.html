@@ -1,472 +1,378 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VEX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEX Store</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#111;color:#f5f5f5;font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101112;color:#f5f5f5;font-family:Arial,sans-serif}
+button,input{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:#161616;border-bottom:1px solid #303030;padding:16px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:25px;font-weight:900;letter-spacing:5px;cursor:pointer}
-button{border-radius:12px;padding:12px;border:1px solid #333;background:#252525;color:#fff}
-.primary{background:#eee;color:#111;border:0;font-weight:bold}
-main{max-width:1000px;margin:auto;padding:18px 14px 100px}
-.hero{background:linear-gradient(135deg,#252525,#171717);padding:25px;border-radius:20px;border:1px solid #333;margin-bottom:25px}
-.hero h1{font-size:29px;margin:0 0 10px}
-.hero p{color:#aaa;line-height:1.5}
-h2{font-size:21px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:#1b1b1b;border:1px solid #303030;border-radius:16px;padding:12px;overflow:hidden}
-.product-image{height:130px;border-radius:11px;background:#272727;display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:#777;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover}
-.product h3{font-size:16px;margin:5px 0;overflow-wrap:anywhere}
-.price{font-weight:bold;margin:10px 0}
-.product button{width:100%}
-.panel{background:#1b1b1b;border:1px solid #303030;border-radius:16px;padding:16px;margin:12px 0}
-input,textarea{width:100%;background:#252525;border:1px solid #383838;border-radius:10px;color:white;padding:13px;margin:7px 0 14px}
-textarea{min-height:75px}
-label{color:#aaa;font-size:13px}
-.hidden{display:none!important}
+header{position:sticky;top:0;background:#151617;border-bottom:1px solid #303030;padding:16px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:5px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:14px}
+nav button{background:#242526;color:#ddd;border:0;padding:11px 15px;border-radius:12px;white-space:nowrap}
+nav button.active{background:#eee;color:#111}
+main{max-width:900px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+h2{margin-bottom:17px}
+.hero{background:linear-gradient(135deg,#252627,#111);border:1px solid #343434;border-radius:22px;padding:28px;margin-bottom:22px}
+.hero h1{font-size:36px;letter-spacing:5px}
+.hero p{color:#aaa;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#1b1c1d;border:1px solid #303030;border-radius:18px;padding:12px}
+.card img{width:100%;height:155px;object-fit:cover;border-radius:12px;background:#292929}
+.card h3{font-size:15px;margin:12px 0 7px}
+.price{font-size:18px;font-weight:bold;margin-bottom:10px}
+.muted{color:#929292;font-size:13px}
+.btn{border:0;background:#ededed;color:#111;border-radius:12px;padding:12px;width:100%;font-weight:bold}
+.btn.dark{background:#292a2b;color:#eee;border:1px solid #444}
+.btn.red{background:#7c2929;color:white}
+.box{background:#1b1c1d;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:12px}
+input,textarea,select{width:100%;background:#242526;color:white;border:1px solid #444;border-radius:12px;padding:13px;margin:7px 0;outline:none}
 .row{display:flex;gap:8px;align-items:center}
-.cart-line{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #333;padding:12px 0}
-.cart-line button{padding:8px 12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#171717;border-top:1px solid #333;display:flex;justify-content:center;z-index:10;padding:8px 3px}
-.bottom button{flex:1;max-width:130px;background:transparent;border:0;color:#aaa;font-size:12px;padding:8px 2px}
-.bottom button:active{color:white}
-.modal{position:fixed;inset:0;background:#000c;z-index:20;display:flex;justify-content:center;align-items:center;padding:14px}
-.modal-box{background:#1b1b1b;border:1px solid #333;border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
-.key{padding:17px;font-size:20px}
-.dots{text-align:center;font-size:23px;letter-spacing:8px;padding:20px}
-.order{padding:14px 0;border-bottom:1px solid #333}
-small,.muted{color:#999}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}.product-image{height:180px}}
+.row>*{flex:1}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #333}
+.item img{width:65px;height:65px;object-fit:cover;border-radius:10px}
+.item-info{flex:1}
+.smallbtn{border:0;border-radius:9px;padding:8px 12px;background:#333;color:white}
+.total{font-size:22px;font-weight:bold;margin:16px 0}
+.empty{text-align:center;color:#888;padding:35px}
+footer{text-align:center;color:#777;padding:30px}
+.admin{margin-top:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.card img{height:210px}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo" onclick="openAdmin()">VEX</div>
- <div class="row">
-  <button onclick="toggleLang()" id="language">RU</button>
-  <button onclick="showCart()">🛒 <span id="count">0</span></button>
- </div>
+<div class="top">
+<div class="logo" onclick="adminLogin()">VEX</div>
+<div id="cartBadge">🛒 0</div>
+</div>
+<nav>
+<button class="active" onclick="go('home',this)">Басты бет</button>
+<button onclick="go('products',this)">Тауарлар</button>
+<button onclick="go('cart',this)">Себет</button>
+<button onclick="go('profile',this)">Профиль</button>
+<button onclick="go('orders',this)">Тапсырыстар</button>
+</nav>
 </header>
 
 <main>
-<section id="home">
- <div class="hero">
-  <h1 id="welcome"></h1>
-  <p id="intro"></p>
-  <button class="primary" onclick="showProducts()" id="goProducts"></button>
- </div>
- <h2 id="catalog"></h2>
- <div class="products" id="productList"></div>
+
+<section id="home" class="page active">
+<div class="hero">
+<h1>VEX</h1>
+<p>Modern store. Simple choice.</p>
+<button class="btn" style="margin-top:20px" onclick="go('products')">Тауарларды көру</button>
+</div>
+<h2>Тауарлар</h2>
+<div id="homeProducts" class="grid"></div>
 </section>
 
-<section id="cartPage" class="hidden">
- <h2 id="cartTitle"></h2>
- <div class="panel" id="cartList"></div>
- <div class="panel">
-  <h3 id="deliveryTitle"></h3>
-  <label id="nameLabel"></label>
-  <input id="name" autocomplete="name">
-  <label id="phoneLabel"></label>
-  <input id="phone" type="tel" autocomplete="tel" placeholder="+7">
-  <label id="addressLabel"></label>
-  <textarea id="address"></textarea>
-  <h3 id="total"></h3>
-  <button class="primary" style="width:100%" onclick="checkout()" id="orderButton"></button>
- </div>
- <button onclick="showProducts()" id="back"></button>
+<section id="products" class="page">
+<h2>Барлық тауарлар</h2>
+<div id="productsGrid" class="grid"></div>
 </section>
 
-<section id="profilePage" class="hidden">
- <h2 id="profileTitle"></h2>
- <div class="panel">
-  <label id="profileNameLabel"></label>
-  <input id="pName">
-  <label id="profilePhoneLabel"></label>
-  <input id="pPhone">
-  <label id="profileAddressLabel"></label>
-  <textarea id="pAddress"></textarea>
-  <button class="primary" onclick="saveProfile()" id="saveProfile"></button>
- </div>
- <h2 id="historyTitle"></h2>
- <div class="panel" id="history"></div>
+<section id="cart" class="page">
+<h2>Себет</h2>
+<div id="cartContent"></div>
 </section>
+
+<section id="profile" class="page">
+<h2>Профиль</h2>
+<div class="box">
+<label>Аты-жөнің</label>
+<input id="profileName" placeholder="Аты-жөнің">
+<label>Телефон</label>
+<input id="profilePhone" placeholder="+7">
+<label>Мекенжай</label>
+<input id="profileAddress" placeholder="Қала, көше, үй">
+<button class="btn" onclick="saveProfile()">Сақтау</button>
+</div>
+</section>
+
+<section id="orders" class="page">
+<h2>Менің тапсырыстарым</h2>
+<div id="ordersList"></div>
+</section>
+
+<section id="checkout" class="page">
+<h2>Тапсырыс рәсімдеу</h2>
+<div class="box">
+<input id="cName" placeholder="Аты-жөнің">
+<input id="cPhone" placeholder="Телефон">
+<input id="cAddress" placeholder="Жеткізу мекенжайы">
+<h3 style="margin:15px 0">Төлем түрі</h3>
+<label><input type="radio" name="pay" value="Kaspi" checked style="width:auto"> Kaspi</label>
+<br><br>
+<label><input type="radio" name="pay" value="Наличные" style="width:auto"> Қолма-қол ақша</label>
+<div id="kaspiInfo" class="box" style="margin-top:15px">
+<b>Kaspi төлем</b>
+<p style="margin:10px 0">Азамат.Қ.</p>
+<a href="https://kaspi.kz" target="_blank" style="color:white">+7 747 231 09 93 — Kaspi ашу</a>
+<p class="muted" style="margin-top:10px">Төлемді жасағаннан кейін тапсырыс жіберіңіз.</p>
+</div>
+<button class="btn" onclick="placeOrder()">Тапсырысты жіберу</button>
+</div>
+</section>
+
+<section id="admin" class="page">
+<h2>Админ панель</h2>
+<div class="box">
+<h3>Тауар қосу</h3>
+<input id="pName" placeholder="Тауар атауы">
+<input id="pPrice" type="number" placeholder="Бағасы">
+<input id="pStock" type="number" placeholder="Саны">
+<label>Тауар суретін таңда</label>
+<input id="pImage" type="file" accept="image/*">
+<button class="btn" onclick="addProduct()">Тауарды сақтау</button>
+</div>
+<h3>Тауарларды басқару</h3>
+<div id="adminProducts"></div>
+</section>
+
+<section id="success" class="page">
+<div class="hero">
+<h2>Тапсырыс жіберілді!</h2>
+<p id="successInfo"></p>
+<button class="btn" onclick="go('orders')">Заказды көру</button>
+</div>
+</section>
+
 </main>
-
-<nav class="bottom">
-<button onclick="showHome()" id="navHome"></button>
-<button onclick="showProducts()" id="navProducts"></button>
-<button onclick="showCart()" id="navCart"></button>
-<button onclick="showProfile()" id="navProfile"></button>
-</nav>
-
-<div id="modal" class="hidden"></div>
+<footer>VEX © 2026</footer>
 
 <script>
-const PIN="3030";
+const KEY="vex_products";
+const CART="vex_cart";
+const PROF="vex_profile";
+const ORD="vex_orders";
 
-const text={
- kk:{
- welcome:"Күнделікті қажет заттар.",
- intro:"Тауарларды таңдап, тапсырысыңызды ыңғайлы рәсімдеңіз.",
- goProducts:"Тауарларды көру",catalog:"Тауарлар",
- cartTitle:"Себет",deliveryTitle:"Жеткізу мәліметтері",
- nameLabel:"Аты-жөні",phoneLabel:"Телефон",addressLabel:"Мекенжай",
- orderButton:"Тапсырыс беру",back:"← Артқа",
- profileTitle:"Жеке кабинет",profileNameLabel:"Аты-жөні",
- profilePhoneLabel:"Телефон",profileAddressLabel:"Мекенжай",
- saveProfile:"Сақтау",historyTitle:"Менің тапсырыстарым",
- navHome:"Басты",navProducts:"Тауарлар",navCart:"Себет",navProfile:"Профиль",
- add:"Себетке қосу",out:"Сатылып кетті",empty:"Себет бос",
- accepted:"Тапсырыс қабылданды",transit:"Жолда келе жатыр",
- ready:"Тапсырысыңыз дайын, күтеміз!",
- admin:"Админ панель",pin:"Құпия кодты енгізіңіз",
- wrong:"Қате пароль",addProduct:"Тауар қосу",edit:"Өңдеу",
- delete:"Өшіру",productName:"Тауар атауы",price:"Бағасы",
- qty:"Қойма саны",image:"Сурет URL",save:"Сақтау",
- cancel:"Бас тарту",noOrders:"Тапсырыстар жоқ",
- required:"Барлық мәліметті толтырыңыз",
- stockError:"Қоймада тауар жеткіліксіз",
- success:"Тапсырыс қабылданды",
- remove:"Жою",status:"Статус"
- },
- ru:{
- welcome:"Всё необходимое каждый день.",
- intro:"Выбирайте товары и оформляйте заказ.",
- goProducts:"Посмотреть товары",catalog:"Товары",
- cartTitle:"Корзина",deliveryTitle:"Данные доставки",
- nameLabel:"Имя",phoneLabel:"Телефон",addressLabel:"Адрес",
- orderButton:"Оформить заказ",back:"← Назад",
- profileTitle:"Личный кабинет",profileNameLabel:"Имя",
- profilePhoneLabel:"Телефон",profileAddressLabel:"Адрес",
- saveProfile:"Сохранить",historyTitle:"Мои заказы",
- navHome:"Главная",navProducts:"Товары",navCart:"Корзина",navProfile:"Профиль",
- add:"В корзину",out:"Нет в наличии",empty:"Корзина пуста",
- accepted:"Заказ принят",transit:"Заказ в пути",
- ready:"Ваш заказ готов, ждём вас!",
- admin:"Админ-панель",pin:"Введите пароль",
- wrong:"Неверный пароль",addProduct:"Добавить товар",edit:"Изменить",
- delete:"Удалить",productName:"Название товара",price:"Цена",
- qty:"Количество на складе",image:"URL изображения",save:"Сохранить",
- cancel:"Отмена",noOrders:"Заказов пока нет",
- required:"Заполните все поля",stockError:"Недостаточно товара",
- success:"Заказ принят",remove:"Удалить",status:"Статус"
- }
-};
+let products=JSON.parse(localStorage.getItem(KEY)||"[]");
+let cart=JSON.parse(localStorage.getItem(CART)||"{}");
+let profile=JSON.parse(localStorage.getItem(PROF)||"{}");
+let orders=JSON.parse(localStorage.getItem(ORD)||"[]");
 
-let lang=localStorage.getItem("vex_lang")||"kk";
-let products=JSON.parse(localStorage.getItem("vex_products")||"null")||[];
-let cart=JSON.parse(localStorage.getItem("vex_cart")||"[]");
-let orders=JSON.parse(localStorage.getItem("vex_orders")||"[]");
-let profile=JSON.parse(localStorage.getItem("vex_profile")||"{}");
-let pin="";
-let currentEdit=null;
-
-function t(k){return text[lang][k]||k}
-function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
-function money(n){return Number(n||0).toLocaleString("ru-RU")+" ₸"}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function renderProducts(){
- const root=document.getElementById("productList");
- root.innerHTML="";
- products.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  const img=document.createElement("div");
-  img.className="product-image";
-  if(p.image){
-   const el=document.createElement("img");
-   el.src=p.image;el.alt=p.name;
-   el.onerror=()=>{img.innerHTML="VEX"};
-   img.appendChild(el);
-  }else img.textContent="VEX";
-  const title=document.createElement("h3");
-  title.textContent=p.name;
-  const price=document.createElement("div");
-  price.className="price";price.textContent=money(p.price);
-  const btn=document.createElement("button");
-  btn.className=p.qty>0?"primary":"";
-  btn.textContent=p.qty>0?t("add"):t("out");
-  btn.disabled=p.qty<=0;
-  btn.onclick=()=>addCart(p.id);
-  card.append(img,title,price,btn);
-  root.appendChild(card);
- });
+function saveAll(){
+ localStorage.setItem(KEY,JSON.stringify(products));
+ localStorage.setItem(CART,JSON.stringify(cart));
+ localStorage.setItem(ORD,JSON.stringify(orders));
 }
-
+function go(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ render();
+ window.scrollTo(0,0);
+}
+function money(n){return Number(n||0).toLocaleString("ru-RU")+" ₸"}
+function countCart(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){
+ return Object.entries(cart).reduce((sum,[id,q])=>{
+  const p=products.find(x=>x.id===id);
+  return sum+(p?p.price*q:0);
+ },0);
+}
+function renderProducts(id){
+ const el=document.getElementById(id);
+ if(!el)return;
+ const available=products.filter(p=>p.stock>0);
+ if(!available.length){el.innerHTML='<div class="empty">Әзірше тауар жоқ</div>';return}
+ el.innerHTML=available.map(p=>`
+ <div class="card">
+ <img src="${p.image||''}" onerror="this.style.display='none'">
+ <h3>${esc(p.name)}</h3>
+ <div class="price">${money(p.price)}</div>
+ <div class="muted">Қолжетімді</div>
+ <button class="btn" onclick="addCart('${p.id}')">Себетке қосу</button>
+ </div>`).join("");
+}
+function renderCart(){
+ const el=document.getElementById("cartContent");
+ const ids=Object.keys(cart);
+ if(!ids.length){el.innerHTML='<div class="empty">Себет бос</div>';return}
+ el.innerHTML=ids.map(id=>{
+ const p=products.find(x=>x.id===id);
+ if(!p)return "";
+ return `<div class="item">
+ <img src="${p.image||''}">
+ <div class="item-info"><b>${esc(p.name)}</b><p>${money(p.price)}</p>
+ <div class="row" style="margin-top:8px">
+ <button class="smallbtn" onclick="changeQty('${id}',-1)">−</button>
+ <span>${cart[id]}</span>
+ <button class="smallbtn" onclick="changeQty('${id}',1)">+</button>
+ <button class="smallbtn" onclick="removeCart('${id}')">✕</button>
+ </div></div></div>`;
+ }).join("")+`
+ <div class="total">Барлығы: ${money(cartTotal())}</div>
+ <button class="btn" onclick="checkout()">Тапсырыс беру</button>`;
+}
+function renderProfile(){
+ document.getElementById("profileName").value=profile.name||"";
+ document.getElementById("profilePhone").value=profile.phone||"";
+ document.getElementById("profileAddress").value=profile.address||"";
+}
+function renderOrders(){
+ const el=document.getElementById("ordersList");
+ if(!orders.length){el.innerHTML='<div class="empty">Тапсырыс жоқ</div>';return}
+ el.innerHTML=orders.map(o=>`
+ <div class="box">
+ <b>Тапсырыс №${o.number}</b>
+ <p class="muted">${o.date}</p>
+ <p style="margin-top:8px">Статус: ${esc(o.status)}</p>
+ <p>Төлем: ${esc(o.payment)}</p>
+ <p>Сома: ${money(o.total)}</p>
+ <p class="muted">${esc(o.itemsText)}</p>
+ ${o.status==="Тапсырыс қабылданды"?'<button class="btn red" onclick="cancelOrder('+o.number+')">Тапсырысты отмена</button>':''}
+ </div>`).join("");
+}
+function renderAdmin(){
+ const el=document.getElementById("adminProducts");
+ if(!el)return;
+ el.innerHTML=products.map(p=>`
+ <div class="box">
+ <b>${esc(p.name)}</b> — ${money(p.price)} — Қалғаны: ${p.stock}
+ <button class="btn red" style="margin-top:10px" onclick="deleteProduct('${p.id}')">Өшіру</button>
+ </div>`).join("");
+}
+function render(){
+ renderProducts("homeProducts");
+ renderProducts("productsGrid");
+ renderCart();
+ renderProfile();
+ renderOrders();
+ renderAdmin();
+ document.getElementById("cartBadge").innerText="🛒 "+countCart();
+}
 function addCart(id){
  const p=products.find(x=>x.id===id);
- if(!p||p.qty<=0)return;
- const item=cart.find(x=>x.id===id);
- if(item){
-  if(item.q>=p.qty){alert(t("stockError"));return}
-  item.q++;
- }else cart.push({id,q:1});
- save("vex_cart",cart);renderCart();
+ if(!p||p.stock<=0)return alert("Тауар жоқ");
+ if((cart[id]||0)>=p.stock)return alert("Қоймада қалған саны жеткіліксіз");
+ cart[id]=(cart[id]||0)+1;
+ saveAll();render();
 }
-
-function renderCount(){
- document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.q,0);
-}
-
-function renderCart(){
- const root=document.getElementById("cartList");
- root.innerHTML="";
- let sum=0;
- if(!cart.length)root.textContent=t("empty");
- cart.forEach(item=>{
-  const p=products.find(x=>x.id===item.id);
-  if(!p)return;
-  sum+=p.price*item.q;
-  const line=document.createElement("div");
-  line.className="cart-line";
-  line.innerHTML=`<div><b>${esc(p.name)}</b><br><small>${money(p.price)}</small></div>
-  <div class="row">
-   <button onclick="qtyChange(${p.id},-1)">−</button>
-   <b>${item.q}</b>
-   <button onclick="qtyChange(${p.id},1)">+</button>
-  </div>`;
-  root.append(line);
- });
- document.getElementById("total").textContent=t("cartTitle")+": "+money(sum);
- renderCount();
-}
-
-function qtyChange(id,d){
- const item=cart.find(x=>x.id===id);
+function changeQty(id,d){
  const p=products.find(x=>x.id===id);
- if(!item||!p)return;
- if(d>0&&item.q>=p.qty){alert(t("stockError"));return}
- item.q+=d;
- if(item.q<=0)cart=cart.filter(x=>x.id!==id);
- save("vex_cart",cart);renderCart();
+ const n=(cart[id]||0)+d;
+ if(n<=0)delete cart[id];
+ else if(p&&n<=p.stock)cart[id]=n;
+ else alert("Қоймада тауар жеткіліксіз");
+ saveAll();render();
 }
-
-function page(id){
- ["home","cartPage","profilePage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-function showHome(){page("home")}
-function showProducts(){page("home");document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}
-function showCart(){
- page("cartPage");renderCart();
- document.getElementById("name").value=profile.name||"";
- document.getElementById("phone").value=profile.phone||"";
- document.getElementById("address").value=profile.address||"";
-}
-function showProfile(){page("profilePage");renderProfile()}
-
+function removeCart(id){delete cart[id];saveAll();render()}
 function saveProfile(){
  profile={
-  name:document.getElementById("pName").value.trim(),
-  phone:document.getElementById("pPhone").value.trim(),
-  address:document.getElementById("pAddress").value.trim()
+ name:profileName.value.trim(),
+ phone:profilePhone.value.trim(),
+ address:profileAddress.value.trim()
  };
- save("vex_profile",profile);
- alert(t("saveProfile"));
+ localStorage.setItem(PROF,JSON.stringify(profile));
+ alert("Профиль сақталды");
 }
-
-function renderProfile(){
- document.getElementById("pName").value=profile.name||"";
- document.getElementById("pPhone").value=profile.phone||"";
- document.getElementById("pAddress").value=profile.address||"";
- renderHistory();
-}
-
-function renderHistory(){
- const root=document.getElementById("history");
- root.innerHTML="";
- if(!orders.length){root.textContent=t("noOrders");return}
- [...orders].reverse().forEach(o=>{
-  const card=document.createElement("div");
-  card.className="order";
-  card.innerHTML=`<b>№${o.number}</b><p>${esc(o.items)}</p>
-  <p>${money(o.total)}</p><small>${esc(o.date)}</small>
-  <p>${t(o.status)}</p>`;
-  root.append(card);
- });
-}
-
-function almatyDate(){
- return new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Almaty",year:"numeric",month:"2-digit",day:"2-digit"
- }).format(new Date());
-}
-
 function checkout(){
- const name=document.getElementById("name").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const address=document.getElementById("address").value.trim();
- if(!name||!phone||!address){alert(t("required"));return}
- if(!cart.length){alert(t("empty"));return}
-
- for(const item of cart){
-  const p=products.find(x=>x.id===item.id);
-  if(!p||p.qty<item.q){alert(t("stockError"));return}
- }
-
- let total=0,lines=[];
- cart.forEach(item=>{
-  const p=products.find(x=>x.id===item.id);
-  p.qty-=item.q;
-  total+=p.price*item.q;
-  lines.push(`${p.name} × ${item.q}`);
+ if(!countCart())return alert("Себет бос");
+ cName.value=profile.name||"";
+ cPhone.value=profile.phone||"";
+ cAddress.value=profile.address||"";
+ document.querySelector('input[name="pay"][value="Kaspi"]').checked=true;
+ document.getElementById("kaspiInfo").style.display="block";
+ go("checkout");
+}
+document.querySelectorAll('input[name="pay"]').forEach(r=>{
+ r.addEventListener("change",()=>{
+ document.getElementById("kaspiInfo").style.display=
+ document.querySelector('input[name="pay"]:checked').value==="Kaspi"?"block":"none";
  });
-
- const day=almatyDate();
- let number=Number(localStorage.getItem("vex_daily_number")||0);
- if(localStorage.getItem("vex_daily_date")!==day)number=0;
- number++;
- localStorage.setItem("vex_daily_date",day);
- localStorage.setItem("vex_daily_number",number);
-
- const order={
-  number,name,phone,address,
-  items:lines.join(", "),
-  total,status:"accepted",
-  date:new Date().toLocaleString()
- };
- orders.push(order);
+});
+function placeOrder(){
+ const name=cName.value.trim(),phone=cPhone.value.trim(),address=cAddress.value.trim();
+ if(!name||!phone||!address)return alert("Барлық мәліметті толтыр");
+ if(!countCart())return alert("Себет бос");
+ for(const [id,q] of Object.entries(cart)){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.stock<q)return alert("Тауар саны өзгерген. Себетті тексер.");
+ }
+ const payment=document.querySelector('input[name="pay"]:checked').value;
+ Object.entries(cart).forEach(([id,q])=>{
+  const p=products.find(x=>x.id===id);
+  p.stock-=q;
+ });
  profile={name,phone,address};
- save("vex_profile",profile);
- save("vex_orders",orders);
- save("vex_products",products);
-
- cart=[];
- save("vex_cart",cart);
-
- alert(t("success")+" №"+number);
- renderProducts();renderCart();showProfile();
+ localStorage.setItem(PROF,JSON.stringify(profile));
+ const num=Date.now().toString().slice(-6);
+ const order={
+ number:num,date:new Date().toLocaleString("ru-RU"),
+ status:"Тапсырыс қабылданды",
+ payment,total:cartTotal(),
+ itemsText:Object.entries(cart).map(([id,q])=>{
+ const p=products.find(x=>x.id===id);return p?p.name+" × "+q:"";
+ }).join(", "),
+ address,name,phone
+ };
+ orders.unshift(order);
+ cart={};
+ saveAll();
+ successInfo.innerText="№"+num+" • "+money(order.total)+" • "+payment;
+ go("success");
 }
-
-/* ADMIN */
-function openAdmin(){
- pin="";
- const modal=document.getElementById("modal");
- modal.className="modal";
- modal.innerHTML=`<div class="modal-box">
- <h2>${t("admin")}</h2><p class="muted">${t("pin")}</p>
- <div class="dots" id="pinDots">○ ○ ○ ○</div>
- <div class="keypad">
- ${[1,2,3,4,5,6,7,8,9,"⌫",0,"✓"].map(k=>
- `<button class="key" onclick="pinKey('${k}')">${k}</button>`).join("")}
- </div>
- <button style="width:100%;margin-top:12px" onclick="closeModal()">${t("cancel")}</button>
- </div>`;
-}
-
-function pinKey(k){
- if(k==="⌫")pin=pin.slice(0,-1);
- else if(k==="✓"){
-  if(pin==="3030")adminPanel();
-  else{alert(t("wrong"));pin=""}
-  return;
- }else if(pin.length<4)pin+=k;
- document.getElementById("pinDots").textContent="● ".repeat(pin.length)+"○ ".repeat(4-pin.length);
-}
-
-function closeModal(){document.getElementById("modal").className="hidden"}
-
-function adminPanel(){
- const modal=document.getElementById("modal");
- modal.className="modal";
- modal.innerHTML=`<div class="modal-box">
- <h2>${t("admin")}</h2>
- <button class="primary" style="width:100%" onclick="productForm(null)">＋ ${t("addProduct")}</button>
- <div id="adminProducts"></div>
- <button style="width:100%;margin-top:15px" onclick="closeModal()">${t("cancel")}</button>
- </div>`;
- renderAdmin();
-}
-
-function renderAdmin(){
- const root=document.getElementById("adminProducts");
- if(!root)return;
- root.innerHTML="";
- products.forEach(p=>{
-  const row=document.createElement("div");
-  row.className="order";
-  row.innerHTML=`<b>${esc(p.name)}</b><p>${money(p.price)} · ${p.qty} шт.</p>
-  <div class="row">
-  <button onclick="productForm(${p.id})">${t("edit")}</button>
-  <button onclick="deleteProduct(${p.id})">${t("delete")}</button>
-  </div>`;
-  root.append(row);
+function cancelOrder(num){
+ const o=orders.find(x=>String(x.number)===String(num));
+ if(!o||o.status!=="Тапсырыс қабылданды")return alert("Бұл тапсырысты отмена жасауға болмайды");
+ if(!confirm("Тапсырысты отмена жасайсыз ба?"))return;
+ o.status="Отмена";
+ // Тауар саны қайта қоймаға қосылады
+ const text=o.itemsText.split(", ");
+ text.forEach(t=>{
+  const parts=t.split(" × ");
+  const p=products.find(x=>x.name===parts[0]);
+  if(p)p.stock+=Number(parts[1]||0);
  });
+ saveAll();render();
 }
-
-function productForm(id){
- currentEdit=id;
- const p=products.find(x=>x.id===id)||{name:"",price:"",qty:"",image:""};
- const modal=document.getElementById("modal");
- modal.className="modal";
- modal.innerHTML=`<div class="modal-box">
- <h2>${t("addProduct")}</h2>
- <label>${t("productName")}</label><input id="pn" value="${esc(p.name)}">
- <label>${t("price")}</label><input id="pp" type="number" min="0" value="${p.price}">
- <label>${t("qty")}</label><input id="pq" type="number" min="0" value="${p.qty}">
- <label>${t("image")}</label><input id="pi" value="${esc(p.image||"")}">
- <button class="primary" style="width:100%" onclick="saveProduct()"> ${t("save")}</button>
- <button style="width:100%;margin-top:8px" onclick="adminPanel()">${t("cancel")}</button>
- </div>`;
+function adminLogin(){
+ const pin=prompt("Админ құпиясөз:");
+ if(pin==="3030")go("admin");
+ else if(pin!==null)alert("Құпиясөз дұрыс емес");
 }
-
-function saveProduct(){
- const name=document.getElementById("pn").value.trim();
- const price=Number(document.getElementById("pp").value);
- const qty=Number(document.getElementById("pq").value);
- const image=document.getElementById("pi").value.trim();
- if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(qty)||qty<0){
-  alert(t("required"));return;
- }
- if(currentEdit!==null){
-  const p=products.find(x=>x.id===currentEdit);
-  if(p)Object.assign(p,{name,price,qty,image});
- }else products.push({id:Date.now(),name,price,qty,image});
- save("vex_products",products);
- renderProducts();renderCart();adminPanel();
+function addProduct(){
+ const name=pName.value.trim(),price=Number(pPrice.value),stock=Number(pStock.value);
+ if(!name||price<=0||stock<0)return alert("Мәліметтерді дұрыс толтыр");
+ const file=pImage.files[0];
+ if(file){
+  const reader=new FileReader();
+  reader.onload=()=>saveProduct(name,price,stock,reader.result);
+  reader.readAsDataURL(file);
+ }else saveProduct(name,price,stock,"");
 }
-
+function saveProduct(name,price,stock,image){
+ products.push({id:String(Date.now()),name,price,stock,image});
+ saveAll();render();
+ pName.value=pPrice.value=pStock.value="";
+ pImage.value="";
+ alert("Тауар қосылды");
+}
 function deleteProduct(id){
- if(!confirm(t("delete")+"?"))return;
+ if(!confirm("Тауарды өшіресіз бе?"))return;
  products=products.filter(x=>x.id!==id);
- cart=cart.filter(x=>x.id!==id);
- save("vex_products",products);save("vex_cart",cart);
- renderProducts();renderCart();adminPanel();
+ delete cart[id];
+ saveAll();render();
 }
-
-/* LANGUAGE */
-function toggleLang(){
- lang=lang==="kk"?"ru":"kk";
- localStorage.setItem("vex_lang",lang);
- applyLang();
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,m=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[m]));
 }
-function applyLang(){
- const ids=[
- "welcome","intro","goProducts","catalog","cartTitle","deliveryTitle",
- "nameLabel","phoneLabel","addressLabel","orderButton","back",
- "profileTitle","profileNameLabel","profilePhoneLabel","profileAddressLabel",
- "saveProfile","historyTitle","navHome","navProducts","navCart","navProfile"
- ];
- ids.forEach(id=>{
-  const el=document.getElementById(id);
-  if(el)el.textContent=t(id);
- });
- document.getElementById("language").textContent=lang==="kk"?"RU":"KZ";
- renderProducts();renderCart();renderHistory();
-}
-
-applyLang();
-renderProducts();
-renderCart();
+render();
 </script>
 </body>
-  </html>
+ </html>
+ 
